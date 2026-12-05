@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>熱工学アトラス — 動くシミュレーターと図解で学ぶ熱力学・伝熱工学</title>
+  <meta
+    name="description"
+    content="熱力学第0〜3法則・状態変化・P-V/T-S線図・熱機関サイクル（カルノー／オットー／ディーゼル／ブレイトン／ヒートポンプ）・伝熱三形態（伝導・対流・放射）・熱交換器・2D非定常熱拡散実験室・演習クイズと用語辞書で熱工学を直感的に学べるWeb学習サイト。"
+  />
+  <meta property="og:title" content="熱工学アトラス — 動くシミュレーターで学ぶ熱力学・伝熱工学" />
+  <meta
+    property="og:description"
+    content="P-V/T-S線図・熱機関サイクル・多層壁熱伝導・プランク放射・向流熱交換器・2Dサーモグラフィ実験室まで、手を動かしながら熱工学の本質を体得するインタラクティブ学習サイト。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pg-darksan.github.io/thermal-engineering/" />
+  <link rel="canonical" href="https://pg-darksan.github.io/thermal-engineering/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="熱工学アトラス トップへ">
+        <img class="brand-mark" src="./favicon.svg" width="30" height="30" alt="" aria-hidden="true" />
+        <span>
+          熱工学アトラス
+          <span class="brand-sub">THERMAL ENGINEERING ATLAS</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="章ナビゲーション">
+        <a class="nav-link" href="#laws">基本法則</a>
+        <a class="nav-link" href="#processes">状態変化</a>
+        <a class="nav-link" href="#cycles">熱サイクル</a>
+        <a class="nav-link" href="#heat-transfer">伝熱三形態</a>
+        <a class="nav-link" href="#heat-exchanger">熱交換器</a>
+        <a class="nav-link" href="#lab2d">2D実験室</a>
+        <a class="nav-link" href="#quiz-glossary">演習・辞書</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-counter" href="#visitor-counter" title="来客数カウンターの詳細へ移動">
+          <span class="status-dot" id="header-vc-dot" aria-hidden="true"></span>
+          <span class="header-counter-label">来客数</span>
+          <span class="header-counter-num" id="header-visitor-count">—</span>
+        </a>
+        <button type="button" class="icon-btn" id="quick-search-btn" aria-label="用語・章をクイック検索" title="検索 (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span class="kbd-hint">Ctrl+K</span>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="カラーテーマ切替"></button>
+        <button type="button" class="icon-btn mobile-nav-toggle" id="mobile-nav-toggle" aria-label="メニュー開閉" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">THERMODYNAMICS &amp; HEAT TRANSFER · INTERACTIVE MONOGRAPH</p>
+          <h1 class="hero-title">熱とエネルギーの法則を、<br />動かしながら本質から理解する。</h1>
+          <p class="hero-lead">
+            <strong>熱工学</strong>は「エネルギーをどう仕事に変えるか（<strong>熱力学</strong>）」と「熱をどう運び・防ぐか（<strong>伝熱工学</strong>）」の二本柱からなる機械・エネルギー工学の核心です。P-V / T-S 線図、熱機関サイクル、多層壁断熱、向流熱交換器、2D熱拡散サーモグラフィまで、すべてブラウザ上で実験しながら学べます。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#laws">第1章から体系的に学ぶ</a>
+            <a class="btn btn-secondary" href="#lab2d">2Dサーモグラフィ実験室へ</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="hero-metric-val">6基</div>
+              <div class="hero-metric-label">動く物理シミュレーター</div>
+            </div>
+            <div>
+              <div class="hero-metric-val">20問</div>
+              <div class="hero-metric-label">数式解説付き 4択演習</div>
+            </div>
+            <div>
+              <div class="hero-metric-val">36語</div>
+              <div class="hero-metric-label">検索対応 公式＆用語辞書</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Carnot Engine Visualizer -->
+        <div class="hero-sim-card">
+          <div class="hero-sim-head">
+            <span class="hero-sim-title">ライブ実験：カルノー熱機関と P-V 線図</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="hero-pause-btn">⏸ 一時停止</button>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="hero-carnot-canvas" width="560" height="310" aria-label="カルノー熱機関のピストン分子運動と同期P-V線図"></canvas>
+          </div>
+          <div class="hero-sim-controls">
+            <div class="control-group">
+              <label class="control-label" for="hero-th">
+                <span>高温熱源 T_H</span>
+                <span class="control-value is-hot" id="hero-th-val">800 K</span>
+              </label>
+              <input type="range" id="hero-th" min="420" max="1300" step="10" value="800" />
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="hero-tl">
+                <span>低温熱源 T_L</span>
+                <span class="control-value is-cold" id="hero-tl-val">300 K</span>
+              </label>
+              <input type="range" class="is-cold-slider" id="hero-tl" min="220" max="480" step="10" value="300" />
+            </div>
+          </div>
+          <div class="hero-sim-readout">
+            <div class="stat-tile">
+              <div class="stat-tile-label">カルノー最大効率 η_C</div>
+              <div class="stat-tile-value is-hot" id="hero-eff-out">62.5%</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label">正味仕事 W (Q_H=100kJ時)</div>
+              <div class="stat-tile-value is-work" id="hero-work-out">62.5 kJ</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label">低温排熱 Q_L</div>
+              <div class="stat-tile-value is-cold" id="hero-reject-out">37.5 kJ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum Roadmap Strip -->
+    <div class="roadmap-strip" aria-label="学習ロードマップ">
+      <div class="container">
+        <div class="roadmap-head">
+          <span class="roadmap-title">カリキュラム・ロードマップ（全7章）</span>
+          <span class="progress-pill" id="roadmap-progress-pill">学習済チャプター: 0 / 7</span>
+        </div>
+        <div class="roadmap-grid">
+          <a class="roadmap-step" href="#laws"><span class="roadmap-num">CH 01</span><span class="roadmap-name">熱力学の4法則</span></a>
+          <a class="roadmap-step" href="#processes"><span class="roadmap-num">CH 02</span><span class="roadmap-name">状態変化と線図</span></a>
+          <a class="roadmap-step" href="#cycles"><span class="roadmap-num">CH 03</span><span class="roadmap-name">熱機関サイクル</span></a>
+          <a class="roadmap-step" href="#heat-transfer"><span class="roadmap-num">CH 04</span><span class="roadmap-name">伝熱の3形態</span></a>
+          <a class="roadmap-step" href="#heat-exchanger"><span class="roadmap-num">CH 05</span><span class="roadmap-name">熱交換器と設計</span></a>
+          <a class="roadmap-step" href="#lab2d"><span class="roadmap-num">CH 06</span><span class="roadmap-name">2D熱拡散実験室</span></a>
+          <a class="roadmap-step" href="#quiz-glossary"><span class="roadmap-num">CH 07</span><span class="roadmap-name">演習＆用語辞書</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         CHAPTER 1: Four Laws of Thermodynamics
+         ==================================================================== -->
+    <section class="chapter" id="laws">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 01 · FUNDAMENTAL LAWS OF THERMODYNAMICS</p>
+          <h2 class="chapter-title">熱力学の4つの基本法則とエネルギー保存の枠組み</h2>
+          <p class="chapter-intro">
+            エンジン、発電所、冷蔵庫、化学反応、そして宇宙の進化に至るまで、すべての巨視的な熱現象はわずか4つの基本法則（第0〜第3法則）に支配されています。まずは「状態量（U, H, S）」と「経路関数（Q, W）」の区別を確実に押さえましょう。
+          </p>
+        </div>
+
+        <div class="grid-2" id="laws-grid"></div>
+
+        <!-- Interactive First Law Balance & Absolute Temperature Tool -->
+        <div class="panel section-gap">
+          <div class="grid-2">
+            <div>
+              <h3 class="panel-title">体験：熱力学第1法則エネルギー収支（ΔU = Q − W）</h3>
+              <p class="panel-sub">系へ加える熱量 Q と、系が外部へなす仕事 W を動かして、内部エネルギー変化 ΔU の符号と意味を確認しましょう。</p>
+              <div class="control-group" style="margin-bottom: 12px;">
+                <label class="control-label" for="fl-q">
+                  <span>系へ加える熱量 Q（正＝吸熱 / 負＝放熱）</span>
+                  <span class="control-value is-hot" id="fl-q-val">+500 kJ</span>
+                </label>
+                <input type="range" id="fl-q" min="-800" max="800" step="20" value="500" />
+              </div>
+              <div class="control-group" style="margin-bottom: 14px;">
+                <label class="control-label" for="fl-w">
+                  <span>系が外部へする仕事 W（正＝膨張 / 負＝圧縮）</span>
+                  <span class="control-value is-cold" id="fl-w-val">+200 kJ</span>
+                </label>
+                <input type="range" class="is-cold-slider" id="fl-w" min="-800" max="800" step="20" value="200" />
+              </div>
+              <div class="stat-strip">
+                <div class="stat-tile">
+                  <div class="stat-tile-label">内部エネルギー変化 ΔU = Q − W</div>
+                  <div class="stat-tile-value is-hot" id="fl-du-out">+300 kJ</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-tile-label">系の熱力学的挙動</div>
+                  <div style="font-size: 0.82rem; font-weight: 600; color: var(--text-primary); margin-top: 3px;" id="fl-state-out">内部エネルギー増加</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="panel-title">必須ツール：絶対温度スケール換算（°C ↔ K ↔ °F）</h3>
+              <p class="panel-sub">状態方程式 PV = mRT、カルノー効率、放射則 T⁴ など、熱工学の法則はすべて「絶対温度（K）」で計算します。</p>
+              <div class="control-group" style="margin-bottom: 14px;">
+                <label class="control-label" for="temp-c-input">
+                  <span>摂氏温度 t [°C] を入力（下限 −273.15°C）</span>
+                </label>
+                <input class="input-field mono" type="number" id="temp-c-input" value="25" min="-273.15" max="10000" step="1" />
+              </div>
+              <div class="stat-strip" style="margin-bottom: 14px;">
+                <div class="stat-tile">
+                  <div class="stat-tile-label">絶対温度 T [K]</div>
+                  <div class="stat-tile-value is-hot" id="temp-k-out">298.15 K</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-tile-label">華氏温度 [°F]</div>
+                  <div class="stat-tile-value is-cold" id="temp-f-out">77.0 °F</div>
+                </div>
+              </div>
+              <div class="callout is-eq">
+                <strong>重要ポイント：</strong>温度「差」 ΔT は摂氏とケルビンで同じ大きさ（Δ1°C = Δ1 K）ですが、温度の「比」 T_L/T_H や 4乗 T⁴ では必ず +273.15 を足した K を使います。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 2: Ideal Gas & State Changes (P-V & T-S Lab)
+         ==================================================================== -->
+    <section class="chapter alt-band" id="processes">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 02 · IDEAL GAS PROCESSES &amp; THERMODYNAMIC DIAGRAMS</p>
+          <h2 class="chapter-title">理想気体の状態変化と P-V / T-S 同期線図ラボ</h2>
+          <p class="chapter-intro">
+            理想気体の5つの基本変化（等容・等圧・等温・断熱・一般ポリトロープ PVⁿ = const）は、P-V 線図では「曲線下面積が仕事 W」、T-S 線図では「曲線下面積が熱量 Q」に対応します。2つの線図を同時に動かして幾何学的な意味を体得しましょう。
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="tab-bar" id="poly-mode-tabs" role="tablist" aria-label="状態変化モード切替">
+            <button type="button" class="tab-btn" data-mode="isochoric">等容 (n=∞)</button>
+            <button type="button" class="tab-btn" data-mode="isobaric">等圧 (n=0)</button>
+            <button type="button" class="tab-btn is-active" data-mode="isothermal">等温 (n=1)</button>
+            <button type="button" class="tab-btn" data-mode="adiabatic">可逆断熱 (n=κ)</button>
+            <button type="button" class="tab-btn" data-mode="custom">自由ポリトロープ (任意 n)</button>
+          </div>
+
+          <div class="grid-asym">
+            <div>
+              <div class="dual-canvas">
+                <div>
+                  <div class="canvas-frame">
+                    <canvas id="poly-pv-canvas" width="420" height="290" aria-label="ポリトロープ変化 P-V線図"></canvas>
+                  </div>
+                  <p class="canvas-caption">P-V 線図（塗りつぶし面積 = 仕事 W）</p>
+                </div>
+                <div>
+                  <div class="canvas-frame">
+                    <canvas id="poly-ts-canvas" width="420" height="290" aria-label="ポリトロープ変化 T-S線図"></canvas>
+                  </div>
+                  <p class="canvas-caption">T-S 線図（塗りつぶし面積 = 授受熱量 Q）</p>
+                </div>
+              </div>
+              <div class="callout is-cold" style="margin-top: 14px;" id="poly-explain"></div>
+            </div>
+
+            <div>
+              <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:16px;">
+                <div class="control-group">
+                  <label class="control-label" for="poly-gas"><span>作動気体（比熱比 κ = c_p / c_v）</span></label>
+                  <select class="select-field" id="poly-gas">
+                    <option value="1.667">単原子分子ガス（He / Ar）: κ = 1.67</option>
+                    <option value="1.40" selected>二原子分子ガス（乾燥空気 / N₂）: κ = 1.40</option>
+                    <option value="1.30">多原子分子ガス（CO₂ / 過熱水蒸気）: κ = 1.30</option>
+                  </select>
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label" for="poly-vratio">
+                    <span id="poly-vratio-label">体積比 V₂ / V₁</span>
+                    <span class="control-value is-hot" id="poly-vratio-val">2.20×</span>
+                  </label>
+                  <input type="range" id="poly-vratio" min="0.4" max="3.0" step="0.05" value="2.2" />
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label" for="poly-n">
+                    <span>ポリトロープ指数 n（PVⁿ = const）</span>
+                    <span class="control-value" id="poly-n-val">1.00</span>
+                  </label>
+                  <input type="range" class="is-cold-slider" id="poly-n" min="-0.5" max="2.5" step="0.05" value="1.0" />
+                </div>
+              </div>
+
+              <div class="stat-strip">
+                <div class="stat-tile">
+                  <div class="stat-tile-label">終状態圧力 P₂ (始100kPa)</div>
+                  <div class="stat-tile-value" id="poly-out-p2">—</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-tile-label">終状態温度 T₂ (始300K)</div>
+                  <div class="stat-tile-value is-hot" id="poly-out-t2">—</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-tile-label">仕事 W</div>
+                  <div class="stat-tile-value is-work" id="poly-out-w">—</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-tile-label">授受熱量 Q</div>
+                  <div class="stat-tile-value is-hot" id="poly-out-q">—</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-tile-label">内部エネルギー ΔU</div>
+                  <div class="stat-tile-value is-cold" id="poly-out-du">—</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-tile-label">エントロピー Δs</div>
+                  <div class="stat-tile-value is-eq" id="poly-out-ds">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Processes Comparison Table -->
+        <div class="section-gap">
+          <h3 class="panel-title" style="margin-bottom: 12px;">理想気体の基本状態変化 一覧比較表</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>状態変化</th>
+                  <th>指数 n</th>
+                  <th>関係式</th>
+                  <th>仕事 W</th>
+                  <th>熱量 Q</th>
+                  <th>エントロピー ΔS</th>
+                  <th>工学的代表例</th>
+                </tr>
+              </thead>
+              <tbody id="process-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 3: Thermodynamic Cycles (Carnot, Otto, Diesel, Brayton, HP)
+         ==================================================================== -->
+    <section class="chapter" id="cycles">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 03 · POWER &amp; REFRIGERATION CYCLES</p>
+          <h2 class="chapter-title">熱機関サイクルとヒートポンプ：熱を動力に変える仕組み</h2>
+          <p class="chapter-intro">
+            状態変化を閉じたループ（1→2→3→4→1）に組み合わせることで、熱から連続的に機械仕事を取り出す「熱機関」や、低温から高温へ熱を汲み上げる「冷凍機・ヒートポンプ」が生まれます。圧縮比・圧力比・熱源温度による効率変化をリアルタイムで比較しましょう。
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="tab-bar" id="cycle-tabs" role="tablist" aria-label="熱機関サイクル選択">
+            <button type="button" class="tab-btn is-active" data-cycle="carnot">カルノーサイクル</button>
+            <button type="button" class="tab-btn" data-cycle="otto">オットー（ガソリン）</button>
+            <button type="button" class="tab-btn" data-cycle="diesel">ディーゼル機関</button>
+            <button type="button" class="tab-btn" data-cycle="brayton">ブレイトン（ガスタービン）</button>
+            <button type="button" class="tab-btn is-cold-active" data-cycle="heatpump">冷凍・ヒートポンプ</button>
+          </div>
+
+          <div class="grid-asym">
+            <div>
+              <div class="dual-canvas">
+                <div>
+                  <div class="canvas-frame">
+                    <canvas id="cycle-pv-canvas" width="420" height="280" aria-label="熱機関サイクル P-V線図"></canvas>
+                  </div>
+                  <p class="canvas-caption">P-V 線図（閉ループ面積 = 正味仕事 W_net）</p>
+                </div>
+                <div>
+                  <div class="canvas-frame">
+                    <canvas id="cycle-ts-canvas" width="420" height="280" aria-label="熱機関サイクル T-S線図"></canvas>
+                  </div>
+                  <p class="canvas-caption">T-S 線図（閉ループ面積 = 正味受熱 Q_H − Q_L）</p>
+                </div>
+              </div>
+
+              <!-- Energy Flow Split Bar -->
+              <div class="energy-flow-bar">
+                <div id="flow-bar-title" style="font-size:0.8rem;font-weight:700;color:var(--text-primary);">エネルギー変換バランス（仕事 vs 排熱）</div>
+                <div class="energy-flow-track">
+                  <div class="energy-flow-work" id="flow-work-bar" style="width: 60%;">仕事 60%</div>
+                  <div class="energy-flow-reject" id="flow-reject-bar" style="width: 40%;">排熱 40%</div>
+                </div>
+                <div class="energy-flow-legend" id="flow-legend"></div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <h3 class="panel-title" id="cycle-info-title">カルノーサイクル</h3>
+                <div class="formula-box" style="margin-top:8px;">
+                  <span class="formula-main" id="cycle-info-formula">η_Carnot = 1 − T_L / T_H</span>
+                </div>
+              </div>
+
+              <div class="control-group" id="cycle-p1-wrap">
+                <label class="control-label" for="cycle-p1">
+                  <span id="cycle-p1-label">高温熱源温度 T_H</span>
+                  <span class="control-value is-hot" id="cycle-p1-val">900 K</span>
+                </label>
+                <input type="range" id="cycle-p1" min="500" max="1400" step="20" value="900" />
+              </div>
+
+              <div class="control-group" id="cycle-p2-wrap">
+                <label class="control-label" for="cycle-p2">
+                  <span id="cycle-p2-label">低温熱源温度 T_L</span>
+                  <span class="control-value is-cold" id="cycle-p2-val">300 K</span>
+                </label>
+                <input type="range" class="is-cold-slider" id="cycle-p2" min="250" max="450" step="10" value="300" />
+              </div>
+
+              <div class="stat-strip is-2col">
+                <div class="stat-tile">
+                  <div class="stat-tile-label" id="cycle-eff-label">理論熱効率 η_th</div>
+                  <div class="stat-tile-value is-hot" id="cycle-eff-out">—</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-tile-label">吸熱量 / 入熱</div>
+                  <div class="stat-tile-value" id="cycle-qin-out">—</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-tile-label">正味仕事 W_net</div>
+                  <div class="stat-tile-value is-work" id="cycle-wnet-out">—</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-tile-label">最高温度 / 暖房出力</div>
+                  <div class="stat-tile-value is-cold" id="cycle-tmax-out">—</div>
+                </div>
+              </div>
+
+              <div class="callout">
+                <strong>工程：</strong><span id="cycle-info-proc"></span><br />
+                <strong>代表用途：</strong><span id="cycle-info-app"></span><br />
+                <strong>設計の本質：</strong><span id="cycle-info-insight"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 1: HisatorNotebook (PR · 広告)
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-banner">
+          <div class="sponsor-logo-wrap">
+            <img class="sponsor-logo" src="./assets/hisator-logo.png" width="68" height="68" alt="HisatorNotebook 公式アイコン" decoding="async" />
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · Windows / Android</p>
+            <h2 class="sponsor-title">熱工学の公式マップ・PDF教科書・講義動画・資格対策を、1つのアプリに。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップ・ノート・PDF直接書き込み・広告なしの動画学習・3大AI連携（ChatGPT / Gemini / Claude）と317資格試験対策を統合したオールインワン・ワークスペース。機械工学の講義ノート整理やエネルギー管理士・技術士・ボイラー技士などの試験対策にも最適です。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ</li>
+              <li>PDF / Office / Markdown 編集</li>
+              <li>広告なし集中動画プレイヤー</li>
+              <li>3大AI ＆ 317資格試験対策</li>
+              <li>4画面分割ワークスペース</li>
+            </ul>
+          </div>
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-primary"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         CHAPTER 4: Three Modes of Heat Transfer
+         ==================================================================== -->
+    <section class="chapter alt-band" id="heat-transfer">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 04 · CONDUCTION, CONVECTION &amp; RADIATION</p>
+          <h2 class="chapter-title">伝熱の3形態：熱伝導・対流熱伝達・熱放射</h2>
+          <p class="chapter-intro">
+            熱力学が「平衡状態どうしのエネルギー差」を扱うのに対し、<strong>伝熱工学</strong>は「どれだけの速さ（W = J/s）で熱が移動するか」を扱います。熱は必ず <strong>伝導（フーリエ則）・対流（ニュートン則）・放射（ステファン・ボルツマン則）</strong> の3経路で伝わります。
+          </p>
+        </div>
+
+        <!-- Three Modes Overview Cards -->
+        <div class="grid-3" style="margin-bottom: 24px;">
+          <article class="card">
+            <span class="card-tag">MODE 01 · CONDUCTION</span>
+            <h3>熱伝導（フーリエの法則）</h3>
+            <div class="formula-box">
+              <span class="formula-main">q = −λ (dT / dx)</span>
+              <span class="formula-unit">W/m²</span>
+            </div>
+            <p>固体や静止流体内部で、自由電子の移動や格子振動（フォノン）によって高温側から低温側へ熱が伝わる現象。熱抵抗は <code>R = L / (λA)</code> で表せます。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag is-cold">MODE 02 · CONVECTION</span>
+            <h3>対流熱伝達（ニュートンの冷却法則）</h3>
+            <div class="formula-box">
+              <span class="formula-main">q = h (T_w − T_∞)</span>
+              <span class="formula-unit">W/m²</span>
+            </div>
+            <p>固体壁と流れる流体（空気・水・冷媒）の間の熱移動。強制対流（ファン・ポンプ）と自然対流（浮力）があり、熱伝達率 <code>h</code> は <code>Nu, Re, Pr</code> から予測します。</p>
+          </article>
+          <article class="card">
+            <span class="card-tag is-work">MODE 03 · RADIATION</span>
+            <h3>熱放射（ステファン・ボルツマン則）</h3>
+            <div class="formula-box">
+              <span class="formula-main">E = ε σ T⁴</span>
+              <span class="formula-unit">W/m²</span>
+            </div>
+            <p>絶対零度より高いすべての物体が電磁波として熱を放出する現象。媒質不要で真空の宇宙空間でも伝わり、絶対温度の<strong>4乗</strong>に比例して急増します。</p>
+          </article>
+        </div>
+
+        <!-- Interactive Heat Transfer Lab (Wall Conduction + Planck Radiation) -->
+        <div class="panel">
+          <div class="tab-bar" id="ht-sim-tabs" role="tablist" aria-label="伝熱シミュレーター切替">
+            <button type="button" class="tab-btn is-active" data-ht="wall">多層壁の熱伝導＆熱抵抗シミュレーター</button>
+            <button type="button" class="tab-btn" data-ht="rad">プランク黒体放射スペクトル＆T⁴法則</button>
+          </div>
+
+          <!-- Pane A: Composite Wall Conduction -->
+          <div id="ht-pane-wall">
+            <div class="grid-asym">
+              <div>
+                <div class="canvas-frame">
+                  <canvas id="wall-canvas" width="600" height="340" aria-label="多層壁の定常1次元温度分布と熱抵抗"></canvas>
+                </div>
+                <div class="stat-strip" style="margin-top: 14px;">
+                  <div class="stat-tile">
+                    <div class="stat-tile-label">通過熱流束 q</div>
+                    <div class="stat-tile-value is-hot" id="wall-q-out">—</div>
+                  </div>
+                  <div class="stat-tile">
+                    <div class="stat-tile-label">熱通過率 U (K値)</div>
+                    <div class="stat-tile-value is-cold" id="wall-u-out">—</div>
+                  </div>
+                  <div class="stat-tile">
+                    <div class="stat-tile-label">総括熱抵抗 R_total</div>
+                    <div class="stat-tile-value is-eq" id="wall-r-out">—</div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div id="wall-presets" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+                  <button type="button" class="btn btn-secondary btn-sm" data-preset="house">プリセット: 住宅断熱壁</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-preset="pairglass">複層ガラス</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-preset="cpu">CPU金属積層</button>
+                </div>
+
+                <div class="grid-2" style="gap:10px;margin-bottom:12px;">
+                  <div class="control-group">
+                    <label class="control-label" for="wall-tin"><span>高温側 T_in</span><span class="control-value is-hot" id="wall-tin-val">22°C</span></label>
+                    <input type="range" id="wall-tin" min="10" max="120" step="1" value="22" />
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label" for="wall-tout"><span>低温側 T_out</span><span class="control-value is-cold" id="wall-tout-val">0°C</span></label>
+                    <input type="range" class="is-cold-slider" id="wall-tout" min="-20" max="40" step="1" value="0" />
+                  </div>
+                </div>
+
+                <div class="wall-layer-row">
+                  <div class="control-group">
+                    <label class="control-label" for="wall-mat-1"><span>第1層（室内側）</span></label>
+                    <select class="select-field" id="wall-mat-1"></select>
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label" for="wall-th-1"><span>厚さ</span><span class="control-value" id="wall-th-1-val">120 mm</span></label>
+                    <input type="range" id="wall-th-1" min="2" max="250" step="2" value="120" />
+                  </div>
+                </div>
+
+                <div class="wall-layer-row">
+                  <div class="control-group">
+                    <label class="control-label" for="wall-mat-2"><span>第2層（中間層）</span></label>
+                    <select class="select-field" id="wall-mat-2"></select>
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label" for="wall-th-2"><span>厚さ</span><span class="control-value" id="wall-th-2-val">100 mm</span></label>
+                    <input type="range" id="wall-th-2" min="2" max="250" step="2" value="100" />
+                  </div>
+                </div>
+
+                <div class="wall-layer-row">
+                  <div class="control-group">
+                    <label class="control-label" for="wall-mat-3"><span>第3層（室外側）</span></label>
+                    <select class="select-field" id="wall-mat-3"></select>
+                  </div>
+                  <div class="control-group">
+                    <label class="control-label" for="wall-th-3"><span>厚さ</span><span class="control-value" id="wall-th-3-val">20 mm</span></label>
+                    <input type="range" id="wall-th-3" min="2" max="250" step="2" value="20" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pane B: Planck Blackbody Radiation -->
+          <div id="ht-pane-rad" hidden>
+            <div class="grid-asym">
+              <div>
+                <div class="canvas-frame">
+                  <canvas id="rad-canvas" width="600" height="310" aria-label="プランクの黒体放射スペクトルとウィーンの変位則"></canvas>
+                </div>
+                <div class="stat-strip" style="margin-top: 14px;">
+                  <div class="stat-tile">
+                    <div class="stat-tile-label">ピーク波長 λ_max (ウィーン則)</div>
+                    <div class="stat-tile-value is-work" id="rad-peak-out">—</div>
+                  </div>
+                  <div class="stat-tile">
+                    <div class="stat-tile-label">全放射発散度 E = εσT⁴</div>
+                    <div class="stat-tile-value is-hot" id="rad-flux-out">—</div>
+                  </div>
+                  <div class="stat-tile">
+                    <div class="stat-tile-label">主放射波長帯</div>
+                    <div style="font-size:0.84rem;font-weight:700;color:var(--text-primary);margin-top:3px;" id="rad-band-out">—</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div id="rad-presets" style="display:flex;flex-wrap:wrap;gap:6px;">
+                  <button type="button" class="btn btn-secondary btn-sm" data-temp="310" data-eps="0.98">人体 (310 K)</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-temp="1200" data-eps="0.85">赤熱鋼 (1200 K)</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-temp="2800" data-eps="0.90">白熱電球 (2800 K)</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-temp="5778" data-eps="1.00">太陽表面 (5778 K)</button>
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label" for="rad-temp">
+                    <span>物体表面の絶対温度 T</span>
+                    <span class="control-value is-hot" id="rad-temp-val">1,200 K</span>
+                  </label>
+                  <input type="range" id="rad-temp" min="250" max="6500" step="10" value="1200" />
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label" for="rad-eps">
+                    <span>表面放射率 ε（黒体 = 1.00 / 鏡面金属 ≈ 0.05）</span>
+                    <span class="control-value" id="rad-eps-val">0.95</span>
+                  </label>
+                  <input type="range" class="is-cold-slider" id="rad-eps" min="0.05" max="1.00" step="0.01" value="0.95" />
+                </div>
+
+                <div class="callout is-eq">
+                  <strong>物理の直感：</strong>温度が上がるほどピーク波長 <code>λ_max = 2898 / T [μm]</code> は短波長（左側）へシフトし、約 800 K を超えると曲線の一部が可視光の赤領域にかかり、物体が赤く光り始めます。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dimensionless Numbers Grid -->
+        <div class="section-gap">
+          <h3 class="panel-title" style="margin-bottom: 14px;">伝熱工学の最重要「無次元数」6選</h3>
+          <div class="grid-3" id="dimensionless-grid"></div>
+        </div>
+
+        <!-- Materials Thermal Properties Reference -->
+        <div class="section-gap">
+          <h3 class="panel-title" style="margin-bottom: 12px;">代表材料の熱物性データベース（常温 20°C 付近）</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>材料名</th>
+                  <th>熱伝導率 λ [W/(m·K)]</th>
+                  <th>熱拡散率 α [mm²/s]</th>
+                  <th>密度 ρ [kg/m³]</th>
+                  <th>比熱 c_p [J/(kg·K)]</th>
+                  <th>代表的な熱工学的用途</th>
+                </tr>
+              </thead>
+              <tbody id="materials-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 5: Heat Exchangers & Practical Thermal Design
+         ==================================================================== -->
+    <section class="chapter" id="heat-exchanger">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 05 · HEAT EXCHANGERS &amp; THERMAL DESIGN</p>
+          <h2 class="chapter-title">熱交換器（向流 vs 並流）と最先端の熱マネジメント設計</h2>
+          <p class="chapter-intro">
+            発電所の復水器、自動車ラジエーター、エアコン、データセンター冷却まで、熱工学の実務で最も頻繁に設計するのが<strong>熱交換器</strong>です。「向流（対向流）」と「並流」の決定的な違いを温度分布シミュレーションで確かめましょう。
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="tab-bar" id="hx-flow-tabs" role="tablist" aria-label="熱交換器の流動方式">
+            <button type="button" class="tab-btn is-active" data-flow="counter">向流（対向流 · Counter-flow）</button>
+            <button type="button" class="tab-btn is-cold-active" data-flow="parallel">並流（平行流 · Parallel-flow）</button>
+          </div>
+
+          <div class="grid-asym">
+            <div>
+              <div class="canvas-frame">
+                <canvas id="hx-canvas" width="620" height="340" aria-label="熱交換器内部の高温流体・低温流体温度分布グラフ"></canvas>
+              </div>
+              <div class="callout is-eq" style="margin-top: 14px;" id="hx-note"></div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="control-group">
+                <label class="control-label" for="hx-thin"><span>高温流体 入口温度 T_h,in</span><span class="control-value is-hot" id="hx-thin-val">140°C</span></label>
+                <input type="range" id="hx-thin" min="60" max="240" step="5" value="140" />
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="hx-tcin"><span>低温流体 入口温度 T_c,in</span><span class="control-value is-cold" id="hx-tcin-val">20°C</span></label>
+                <input type="range" class="is-cold-slider" id="hx-tcin" min="0" max="80" step="5" value="20" />
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="hx-ua"><span>総括伝熱能力 UA</span><span class="control-value" id="hx-ua-val">6.0 kW/K</span></label>
+                <input type="range" id="hx-ua" min="0.5" max="15.0" step="0.5" value="6.0" />
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="control-group">
+                  <label class="control-label" for="hx-ch"><span>高温熱容量流量 C_h</span><span class="control-value" id="hx-ch-val">3.0 kW/K</span></label>
+                  <input type="range" id="hx-ch" min="1.0" max="8.0" step="0.5" value="3.0" />
+                </div>
+                <div class="control-group">
+                  <label class="control-label" for="hx-cc"><span>低温熱容量流量 C_c</span><span class="control-value" id="hx-cc-val">3.5 kW/K</span></label>
+                  <input type="range" class="is-cold-slider" id="hx-cc" min="1.0" max="8.0" step="0.5" value="3.5" />
+                </div>
+              </div>
+
+              <div class="stat-strip is-2col" style="margin-top: 4px;">
+                <div class="stat-tile">
+                  <div class="stat-tile-label">交換熱量 Q̇</div>
+                  <div class="stat-tile-value is-hot" id="hx-q-out">—</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-tile-label">対数平均温度差 ΔT_lm</div>
+                  <div class="stat-tile-value is-work" id="hx-lmtd-out">—</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-tile-label">温度効率 ε</div>
+                  <div class="stat-tile-value is-eq" id="hx-eff-out">—</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-tile-label">伝達単位数 NTU</div>
+                  <div class="stat-tile-value is-cold" id="hx-ntu-out">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-world Thermal Engineering Case Studies -->
+        <div class="section-gap">
+          <h3 class="panel-title" style="margin-bottom: 14px;">実社会を支える最先端の熱設計フィールド</h3>
+          <div class="grid-2" id="applications-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 6: 2D Transient Heat Equation Interactive Thermography Lab
+         ==================================================================== -->
+    <section class="chapter alt-band" id="lab2d">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 06 · INTERACTIVE 2D HEAT EQUATION LAB</p>
+          <h2 class="chapter-title">2D 非定常熱拡散 サーモグラフィ実験室（∂T/∂t = α∇²T）</h2>
+          <p class="chapter-intro">
+            2次元プレート上の熱伝導方程式をリアルタイム数値計算（有限差分法）で解く実験場です。マウスや指で<strong>高温熱源（200°C）・冷却シンク（0°C）・断熱壁</strong>を自由に描き、純銅とガラスの熱拡散スピードの違いや等温線の曲がり方を自分の目で観察しましょう。
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="lab-toolbar">
+            <div class="brush-group" id="heat2d-brushes" role="group" aria-label="描画ブラシ選択">
+              <button type="button" class="tab-btn is-active" data-brush="hot">🔥 高温熱源 (200°C)</button>
+              <button type="button" class="tab-btn is-cold-active" data-brush="cold">❄ 冷却シンク (0°C)</button>
+              <button type="button" class="tab-btn" data-brush="wall">🧱 断熱壁 (遮熱)</button>
+              <button type="button" class="tab-btn" data-brush="erase">⌫ 消去</button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <label class="sr-only" for="heat2d-mat">プレート材質</label>
+              <select class="select-field" id="heat2d-mat" style="width:auto;">
+                <option value="copper" selected>純銅 (α = 116 mm²/s)</option>
+                <option value="aluminum">アルミニウム (α = 97 mm²/s)</option>
+                <option value="steel">炭素鋼 (α = 14.5 mm²/s)</option>
+                <option value="glass">ガラス (α = 0.50 mm²/s)</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" id="heat2d-pause">⏸ 一時停止</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="heat2d-clear">全消去</button>
+            </div>
+          </div>
+
+          <div id="heat2d-presets" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="heatsink">実験1: CPUヒートシンク放熱</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="slit">実験2: 断熱スリットの熱回折</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="dipole">実験3: 熱源・冷却対の定常等温線</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-preset="pulse">実験4: 中央熱パルスのガウス拡散</button>
+          </div>
+
+          <div class="lab-stage">
+            <canvas id="heat2d-canvas" width="680" height="396" aria-label="2次元非定常熱伝導のサーモグラフィシミュレーション"></canvas>
+            <div class="lab-probe-overlay" id="heat2d-probe">純銅 (α = 116 mm²/s) | キャンバス上をドラッグして描画</div>
+          </div>
+
+          <div class="colorbar-wrap">
+            <span>0 °C (低温)</span>
+            <div class="colorbar-gradient" aria-hidden="true"></div>
+            <span>100 °C</span>
+            <span>200 °C (高温)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 7: Interactive Quiz & Searchable Glossary
+         ==================================================================== -->
+    <section class="chapter" id="quiz-glossary">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 07 · PRACTICE QUIZ &amp; GLOSSARY REFERENCE</p>
+          <h2 class="chapter-title">理解度チェック 4択演習クイズ ＆ 熱工学用語・公式ミニ辞書</h2>
+          <p class="chapter-intro">
+            大学定期試験・機械設計技術者・エネルギー管理士・技術士一次試験などの頻出論点から厳選した全20問と、公式付き36語の検索リファレンスです。
+          </p>
+        </div>
+
+        <!-- Quiz Section -->
+        <div style="margin-bottom: 44px;">
+          <div class="tab-bar" id="quiz-cat-tabs" role="tablist" aria-label="クイズ出題分野フィルタ">
+            <button type="button" class="tab-btn is-active" data-qcat="all">すべて（全20問）</button>
+            <button type="button" class="tab-btn" data-qcat="laws">熱力学の法則</button>
+            <button type="button" class="tab-btn" data-qcat="cycles">状態変化・サイクル</button>
+            <button type="button" class="tab-btn" data-qcat="heat-transfer">伝熱工学</button>
+            <button type="button" class="tab-btn" data-qcat="design">熱交換器・設計</button>
+          </div>
+          <div class="quiz-box" id="quiz-stage"></div>
+        </div>
+
+        <!-- Glossary Section -->
+        <div id="glossary">
+          <div class="glossary-toolbar">
+            <div>
+              <h3 style="font-size: 1.32rem;">熱工学 用語・公式ミニ辞書（全36語）</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;" id="glossary-count-label">36 / 36 語を表示中</p>
+            </div>
+            <div class="glossary-search">
+              <label class="sr-only" for="glossary-filter-input">熱工学用語を検索</label>
+              <input class="input-field" type="search" id="glossary-filter-input" placeholder="用語・記号で検索（例：エントロピー、LMTD、Nu、COP…）" />
+            </div>
+          </div>
+          <div class="glossary-grid" id="glossary-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 2: Compact PR Strip before Footer
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー案内：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-compact">
+          <div class="sponsor-compact-left">
+            <img class="sponsor-compact-logo" src="./assets/hisator-logo.png" width="48" height="48" alt="HisatorNotebook" decoding="async" />
+            <div class="sponsor-compact-text">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
+                <span class="sponsor-pr-badge">PR · 広告</span>
+                <span style="font-size:0.75rem;color:var(--text-muted);">Windows / Android 対応 · 無料プランあり</span>
+              </div>
+              <h3>学んだ熱工学の公式・線図を「自分だけの知識マップ」に整理しませんか？ — HisatorNotebook</h3>
+              <p>マインドマップ・PDF書き込み・広告なし動画学習・3大AI・317資格試験対策を1つのアプリに統合。</p>
+            </div>
+          </div>
+          <a
+            class="btn btn-primary btn-sm"
+            id="ad-footer-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            style="flex-shrink:0;"
+          >
+            公式サイトへ ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ====================================================================
+       Footer & Precision Visitor Counter Instrument (来客数カウンター)
+       ==================================================================== -->
+  <footer class="site-footer" id="visitor-counter">
+    <div class="container">
+      <section class="visitor-card" aria-label="来客数カウンター">
+        <div>
+          <p class="vc-eyebrow">LIVE TELEMETRY · VISITOR COUNTER</p>
+          <h2 class="vc-title">来客数カウンター</h2>
+          <p class="vc-desc">
+            この熱工学学習サイトを訪れた学習者の累計来客数と本日の訪問者数（日本時間）をリアルタイムで記録しています（1日1ブラウザ1カウントで重複計測を防止）。
+          </p>
+          <div class="vc-status-row">
+            <span class="status-dot" id="vc-status-dot" aria-hidden="true"></span>
+            <span id="vc-status-note">集計データを読み込み中…</span>
+          </div>
+        </div>
+
+        <div class="vc-readouts">
+          <div class="odometer-wrap">
+            <span class="odometer-label">累計来客数</span>
+            <div class="odometer" id="vc-odometer" aria-live="polite">
+              <span class="vc-digit">0</span>
+              <span class="vc-digit">0</span>
+              <span class="vc-digit">0</span>
+              <span class="vc-sep">,</span>
+              <span class="vc-digit">0</span>
+              <span class="vc-digit">0</span>
+              <span class="vc-digit">1</span>
+            </div>
+          </div>
+          <div class="vc-sub-stats">
+            <div class="vc-sub-pill">本日 (JST): <strong id="vc-today-val">—</strong></div>
+            <div class="vc-sub-pill">あなたの訪問: <strong id="vc-personal-val">1 回</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-bottom">
+        <div>© 2026 熱工学アトラス (Thermal Engineering Atlas) · Published on GitHub Pages</div>
+        <div class="footer-links">
+          <a href="#top">ページ上部へ ↑</a>
+          <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook (PR)</a>
+          <a href="https://github.com/PG-Darksan/thermal-engineering" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Search Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="search-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-search-title">
+    <div class="modal-card">
+      <div class="modal-search-bar">
+        <span id="modal-search-title" class="sr-only">サイト内クイック検索</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="search" id="modal-search-input" placeholder="章・法則・サイクル・熱工学用語を検索…" autocomplete="off" />
+        <button type="button" class="btn btn-secondary btn-sm" id="modal-close-btn">Esc</button>
+      </div>
+      <div class="modal-results" id="modal-search-results"></div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./sims.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
