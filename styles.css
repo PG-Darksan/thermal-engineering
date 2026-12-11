@@ -178,7 +178,7 @@ code,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 10px;
 }
 
 .brand {
@@ -216,7 +216,7 @@ code,
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -226,9 +226,9 @@ code,
 }
 
 .nav-link {
-  padding: 6px 10px;
+  padding: 6px 8px;
   border-radius: 7px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 500;
   color: var(--text-secondary);
   white-space: nowrap;
@@ -435,7 +435,7 @@ code,
 
 .hero-metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   padding-top: 20px;
   border-top: 1px solid var(--border-subtle);
@@ -1675,14 +1675,486 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* ==========================================================================
+   Explainer Video Theater & Inline Chapter Video Cards
+   ========================================================================== */
+.video-theater-section {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+}
+
+.video-theater-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.9fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #0c0f14;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.video-stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0c0f14;
+}
+
+.video-play-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(180deg, rgba(12, 15, 20, 0.14) 0%, rgba(12, 15, 20, 0.42) 100%);
+  border: none;
+  cursor: pointer;
+  padding: 16px;
+  color: #ffffff;
+  transition: background-color 0.18s ease, opacity 0.2s ease;
+}
+
+.video-play-cover:hover {
+  background: linear-gradient(180deg, rgba(12, 15, 20, 0.22) 0%, rgba(12, 15, 20, 0.56) 100%);
+}
+
+.video-play-cover[hidden] {
+  display: none;
+}
+
+.video-play-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(200, 67, 29, 0.92);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.video-play-cover:hover .video-play-circle {
+  transform: scale(1.08);
+  background: var(--accent-hot-hover);
+}
+
+.video-play-circle svg {
+  margin-left: 3px;
+}
+
+.video-duration-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(12, 15, 20, 0.82);
+  color: #f3eee6;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.video-stage.is-playing .video-duration-badge {
+  opacity: 0;
+}
+
+/* Discreet clickable link pill shown during the baked-in HisatorNotebook outro ad */
+.video-outro-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  background: rgba(16, 22, 34, 0.90);
+  border: 1px solid rgba(217, 180, 104, 0.65);
+  color: #f7f2e8;
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  text-decoration: none;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.video-outro-pill:hover {
+  color: #f0d38c;
+  border-color: #f0d38c;
+  transform: translateY(-1px);
+}
+
+.video-outro-pill[hidden] {
+  display: none;
+}
+
+.video-outro-pill img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+
+/* End-of-video HisatorNotebook Ad Overlay (STRICTLY Icon + Text Only) */
+.video-end-ad {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px 22px;
+  background: radial-gradient(circle at 35% 50%, #182336 0%, #0b0f17 100%);
+  color: #f7f2e8;
+  text-align: left;
+}
+
+.video-end-ad[hidden] {
+  display: none;
+}
+
+.video-end-ad-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+}
+
+.video-end-ad-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.video-end-ad-copy {
+  min-width: 0;
+}
+
+.video-end-ad-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f0d38c;
+  border: 1px solid rgba(217, 180, 104, 0.55);
+  background: rgba(217, 180, 104, 0.12);
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.video-end-ad-copy h4 {
+  color: #faf6ee;
+  font-size: 1.08rem;
+  margin: 0 0 3px;
+}
+
+.video-end-ad-copy p {
+  color: #d6d0c4;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.video-end-ad-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.video-end-ad-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #d9b468;
+  color: #11151d;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.video-end-ad-cta:hover {
+  background: #f0d38c;
+  color: #11151d;
+}
+
+.video-end-ad-replay {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3eee6;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.video-end-ad-replay:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Theater Meta & Playlist */
+.theater-meta {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.theater-meta-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.theater-meta-title {
+  font-size: 1.15rem;
+}
+
+.theater-meta-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.theater-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.theater-playlist-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  max-height: 520px;
+}
+
+.theater-playlist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.theater-playlist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.playlist-item {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  padding: 7px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--bg-surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.playlist-item:hover {
+  border-color: var(--border-strong);
+}
+
+.playlist-item.is-active {
+  border-color: var(--accent-hot);
+  background: var(--accent-hot-soft);
+}
+
+.playlist-thumb {
+  position: relative;
+  width: 88px;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #10141c;
+  flex-shrink: 0;
+}
+
+.playlist-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.playlist-thumb-num {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(12, 15, 20, 0.82);
+  color: #f3eee6;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.playlist-info {
+  min-width: 0;
+}
+
+.playlist-ch {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent-hot);
+  font-weight: 600;
+}
+
+.playlist-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Inline Chapter Video Strip */
+.chapter-videos {
+  margin-top: 28px;
+}
+
+.chapter-videos-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.chapter-videos-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.chapter-videos-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.video-grid.is-3col {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.video-grid.is-1col {
+  grid-template-columns: minmax(0, 760px);
+}
+
+.video-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.video-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.video-card h4 {
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+
+.video-card-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.58;
+}
+
+.video-card-formula {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--bg-surface-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  padding: 5px 9px;
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1040px) {
   .hero-grid,
   .grid-asym,
   .grid-asym-rev,
-  .visitor-card {
+  .visitor-card,
+  .video-theater-layout {
     grid-template-columns: 1fr;
+  }
+
+  .video-grid.is-3col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .theater-playlist-panel {
+    max-height: 360px;
   }
 
   .vc-readouts {
@@ -1751,12 +2223,31 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .header-counter-label,
-  .kbd-hint {
+  .kbd-hint,
+  .brand-sub {
     display: none;
+  }
+
+  .header-inner {
+    gap: 8px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .icon-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
   }
 
   .hero {
     padding: 36px 0 44px;
+  }
+
+  .hero-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .chapter {
@@ -1773,8 +2264,19 @@ input[type="range"]::-moz-range-thumb {
   .dual-canvas,
   .quiz-options,
   .glossary-grid,
-  .hero-sim-controls {
+  .hero-sim-controls,
+  .video-grid,
+  .video-grid.is-3col {
     grid-template-columns: 1fr;
+  }
+
+  .video-end-ad-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .video-end-ad-copy h4 {
+    font-size: 0.96rem;
   }
 
   .roadmap-grid {

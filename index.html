@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>熱工学アトラス — 動くシミュレーターと図解で学ぶ熱力学・伝熱工学</title>
-  <meta name="description" content="熱力学の4法則、理想気体の状態変化とP-V/T-S線図、カルノー・オットー・ディーゼル・ブレイトン・ヒートポンプのサイクル、伝熱3形態、熱交換器、2D熱拡散をシミュレーターで学ぶ。20問の演習と36語の用語辞書つき" />
+  <title>熱工学アトラス — 18本の解説動画と動くシミュレーターで学ぶ熱力学・伝熱工学</title>
+  <meta name="description" content="全18本の解説動画と6基の動く物理シミュレーターで、熱力学の4法則、P-V/T-S線図、カルノー・オットー・ディーゼル・ブレイトン・ヒートポンプ、伝熱3形態、熱交換器、2D熱拡散を直感的に学ぶ。20問演習・36語辞書つき" />
   <link rel="canonical" href="https://pg-darksan.github.io/thermal-engineering/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="熱工学アトラス — 動くシミュレーターと図解で学ぶ熱力学・伝熱工学" />
-  <meta property="og:description" content="熱力学の4法則、理想気体の状態変化とP-V/T-S線図、カルノー・オットー・ディーゼル・ブレイトン・ヒートポンプのサイクル、伝熱3形態、熱交換器、2D熱拡散をシミュレーターで学ぶ。20問の演習と36語の用語辞書つき" />
+  <meta property="og:title" content="熱工学アトラス — 18本の解説動画と動くシミュレーターで学ぶ熱力学・伝熱工学" />
+  <meta property="og:description" content="全18本の解説動画と6基の動く物理シミュレーターで、熱力学の4法則、P-V/T-S線図、カルノー・オットー・ディーゼル・ブレイトン・ヒートポンプ、伝熱3形態、熱交換器、2D熱拡散を直感的に学ぶ。20問演習・36語辞書つき" />
   <meta property="og:url" content="https://pg-darksan.github.io/thermal-engineering/" />
   <meta property="og:site_name" content="熱工学アトラス" />
   <meta property="og:locale" content="ja_JP" />
@@ -16,7 +16,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"熱工学アトラス","alternateName":"Thermal Engineering Atlas","url":"https://pg-darksan.github.io/thermal-engineering/","description":"熱力学の4法則、理想気体の状態変化とP-V/T-S線図、カルノー・オットー・ディーゼル・ブレイトン・ヒートポンプのサイクル、伝熱3形態、熱交換器、2D熱拡散をシミュレーターで学ぶ。20問の演習と36語の用語辞書つき","inLanguage":"ja"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"熱工学アトラス","alternateName":"Thermal Engineering Atlas","url":"https://pg-darksan.github.io/thermal-engineering/","description":"全18本の解説動画と6基の動く物理シミュレーターで、熱力学の4法則、P-V/T-S線図、カルノー・オットー・ディーゼル・ブレイトン・ヒートポンプ、伝熱3形態、熱交換器、2D熱拡散を直感的に学ぶ。20問演習・36語辞書つき","inLanguage":"ja"}</script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,6 +40,7 @@
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="章ナビゲーション">
+        <a class="nav-link" href="#videos">解説動画</a>
         <a class="nav-link" href="#laws">基本法則</a>
         <a class="nav-link" href="#processes">状態変化</a>
         <a class="nav-link" href="#cycles">熱サイクル</a>
@@ -79,15 +80,20 @@
       <div class="container hero-grid">
         <div>
           <p class="hero-kicker">THERMODYNAMICS &amp; HEAT TRANSFER · INTERACTIVE MONOGRAPH</p>
-          <h1 class="hero-title">熱とエネルギーの法則を、<br />動かしながら本質から理解する。</h1>
+          <h1 class="hero-title">熱とエネルギーの法則を、<br />動画と実験で本質から理解する。</h1>
           <p class="hero-lead">
-            <strong>熱工学</strong>は「エネルギーをどう仕事に変えるか（<strong>熱力学</strong>）」と「熱をどう運び・防ぐか（<strong>伝熱工学</strong>）」の二本柱からなる機械・エネルギー工学の核心です。P-V / T-S 線図、熱機関サイクル、多層壁断熱、向流熱交換器、2D熱拡散サーモグラフィまで、すべてブラウザ上で実験しながら学べます。
+            <strong>熱工学</strong>は「エネルギーをどう仕事に変えるか（<strong>熱力学</strong>）」と「熱をどう運び・防ぐか（<strong>伝熱工学</strong>）」の二本柱からなる機械・エネルギー工学の核心です。全18本の図解アニメーション動画と6基のインタラクティブ物理シミュレーターで、基礎法則から2D熱拡散まで直感的に学べます。
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#laws">第1章から体系的に学ぶ</a>
-            <a class="btn btn-secondary" href="#lab2d">2Dサーモグラフィ実験室へ</a>
+            <a class="btn btn-primary" href="#videos">解説動画を見る（全18本）</a>
+            <a class="btn btn-secondary" href="#laws">第1章から学ぶ</a>
+            <a class="btn btn-secondary" href="#lab2d">2D実験室へ</a>
           </div>
           <div class="hero-metrics">
+            <div>
+              <div class="hero-metric-val">18本</div>
+              <div class="hero-metric-label">図解モーション解説動画</div>
+            </div>
             <div>
               <div class="hero-metric-val">6基</div>
               <div class="hero-metric-label">動く物理シミュレーター</div>
@@ -166,6 +172,93 @@
     </div>
 
     <!-- ====================================================================
+         FEATURED VIDEO THEATER: All 18 Motion-Graphics Explainer Videos
+         ==================================================================== -->
+    <section class="video-theater-section" id="videos" aria-label="解説動画シアター（全18本）">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">VIDEO LECTURE LIBRARY · 全18本 HD解説動画</p>
+          <h2 class="chapter-title">動く図解で一気に掴む「熱工学 解説動画シアター」</h2>
+          <p class="chapter-intro">
+            全7章の主要テーマを網羅した18本のアニメーション解説動画。ここから連続再生できるほか、各章の本文内にも関連動画を配置しています。
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="tab-bar" id="theater-cat-tabs" role="tablist" aria-label="動画チャプター絞り込み">
+            <button type="button" class="tab-btn is-active" data-vcat="all">すべて（全18本）</button>
+            <button type="button" class="tab-btn" data-vcat="ch1">第1章 法則</button>
+            <button type="button" class="tab-btn" data-vcat="ch2">第2章 状態変化</button>
+            <button type="button" class="tab-btn" data-vcat="ch3">第3章 サイクル</button>
+            <button type="button" class="tab-btn" data-vcat="ch4">第4章 伝熱</button>
+            <button type="button" class="tab-btn" data-vcat="ch5">第5章 熱交換器</button>
+            <button type="button" class="tab-btn" data-vcat="ch6">第6章 2D実験</button>
+            <button type="button" class="tab-btn" data-vcat="ch7">第7章 総復習</button>
+          </div>
+
+          <div class="video-theater-layout">
+            <div>
+              <div class="video-stage" id="theater-stage">
+                <video id="theater-video" playsinline preload="none" poster="./videos/posters/00-thermal-overview.jpg">
+                  <source src="./videos/00-thermal-overview.mp4" type="video/mp4" />
+                </video>
+                <button type="button" class="video-play-cover" id="theater-play-cover" aria-label="動画を再生">
+                  <span class="video-play-circle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>
+                  </span>
+                </button>
+                <span class="video-duration-badge" id="theater-duration">0:28</span>
+                <a class="video-outro-pill" id="theater-outro-pill" href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer" hidden>
+                  <img src="./assets/hisator-logo.png" width="22" height="22" alt="" aria-hidden="true" />
+                  <span>HisatorNotebook 公式サイトへ ↗</span>
+                </a>
+                <div class="video-end-ad" id="theater-end-ad" hidden>
+                  <div class="video-end-ad-body">
+                    <img class="video-end-ad-icon" src="./assets/hisator-logo.png" width="64" height="64" alt="HisatorNotebook" decoding="async" />
+                    <div class="video-end-ad-copy">
+                      <span class="video-end-ad-badge">PR · 広告</span>
+                      <h4>HisatorNotebook</h4>
+                      <p>マインドマップ・ノート・PDF・AI を 1 つのアプリに</p>
+                    </div>
+                  </div>
+                  <div class="video-end-ad-actions">
+                    <a class="video-end-ad-cta" href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">公式サイトへ ↗</a>
+                    <button type="button" class="video-end-ad-replay" id="theater-replay-btn">↻ もう一度見る</button>
+                    <button type="button" class="video-end-ad-replay" id="theater-end-next-btn">次の動画へ →</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="theater-meta">
+                <div class="theater-meta-head">
+                  <span class="card-tag" id="theater-meta-tag">VIDEO 00 · 全体導入</span>
+                  <span class="formula-unit mono" id="theater-meta-formula">熱力学 (変換・効率) × 伝熱工学 (移動速度 W)</span>
+                </div>
+                <h3 class="theater-meta-title" id="theater-meta-title">熱工学の全体像：熱力学と伝熱工学の2本柱</h3>
+                <p class="theater-meta-desc" id="theater-meta-desc">エネルギーを仕事に変える熱力学と、熱の移動速度を設計する伝熱工学の関係・応用分野・全7章マップを30秒で俯瞰。</p>
+                <div class="theater-controls-row">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="theater-prev-btn">← 前の動画</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="theater-next-btn">次の動画 →</button>
+                  </div>
+                  <a class="btn btn-secondary btn-sm" id="theater-jump-chapter" href="#laws">関連チャプターへ ↓</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="theater-playlist-panel">
+              <div class="theater-playlist-head">
+                <span id="theater-playlist-count">全 18 本のプレイリスト</span>
+                <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">各 0:28 HD</span>
+              </div>
+              <div class="theater-playlist" id="theater-playlist" role="list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
          CHAPTER 1: Four Laws of Thermodynamics
          ==================================================================== -->
     <section class="chapter" id="laws">
@@ -237,6 +330,9 @@
             </div>
           </div>
         </div>
+
+        <!-- Chapter 1 Explainer Videos -->
+        <div class="chapter-videos" data-video-chapter="ch1"></div>
       </div>
     </section>
 
@@ -359,6 +455,9 @@
             </table>
           </div>
         </div>
+
+        <!-- Chapter 2 Explainer Videos -->
+        <div class="chapter-videos" data-video-chapter="ch2"></div>
       </div>
     </section>
 
@@ -463,6 +562,9 @@
             </div>
           </div>
         </div>
+
+        <!-- Chapter 3 Explainer Videos -->
+        <div class="chapter-videos" data-video-chapter="ch3"></div>
       </div>
     </section>
 
@@ -674,6 +776,9 @@
             </table>
           </div>
         </div>
+
+        <!-- Chapter 4 Explainer Videos -->
+        <div class="chapter-videos" data-video-chapter="ch4"></div>
       </div>
     </section>
 
@@ -755,6 +860,9 @@
           <h3 class="panel-title" style="margin-bottom: 14px;">実社会を支える最先端の熱設計フィールド</h3>
           <div class="grid-2" id="applications-grid"></div>
         </div>
+
+        <!-- Chapter 5 Explainer Videos -->
+        <div class="chapter-videos" data-video-chapter="ch5"></div>
       </div>
     </section>
 
@@ -812,6 +920,9 @@
             <span>200 °C (高温)</span>
           </div>
         </div>
+
+        <!-- Chapter 6 Explainer Videos -->
+        <div class="chapter-videos" data-video-chapter="ch6"></div>
       </div>
     </section>
 
@@ -827,6 +938,9 @@
             大学定期試験・機械設計技術者・エネルギー管理士・技術士一次試験などの頻出論点から厳選した全20問と、公式付き36語の検索リファレンス
           </p>
         </div>
+
+        <!-- Chapter 7 Explainer Video -->
+        <div class="chapter-videos" data-video-chapter="ch7" style="margin-top: 0; margin-bottom: 36px;"></div>
 
         <!-- Quiz Section -->
         <div style="margin-bottom: 44px;">
