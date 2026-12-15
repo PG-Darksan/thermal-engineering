@@ -364,11 +364,11 @@
       outDS.textContent = `${fmtSigned(res.dS, 3)} kJ/(kg·K)`;
 
       const modeNotes = {
-        isochoric: "等容変化ではピストンが動かないため仕事 W = 0。加えた熱 Q がそのまま100%内部エネルギー ΔU に変わります。",
-        isobaric: "等圧変化（n = 0）では圧力一定のまま膨張し、温度上昇と外部仕事の双方に熱が使われます（Q = ΔH = c_p ΔT）。",
-        isothermal: "等温変化（n = 1）では理想気体の内部エネルギー変化 ΔU = 0 となり、吸熱量 Q と膨張仕事 W が厳密に等しくなります。",
-        adiabatic: `可逆断熱変化（n = κ = ${kappa.toFixed(2)}）では Q = 0・ΔS = 0（T-S線図で垂直線）。外部への仕事は自身の内部エネルギー減少（温度低下）だけで賄われます。`,
-        custom: `ポリトロープ指数 n = ${n.toFixed(2)} の一般過程です。1 < n < κ の範囲では膨張しながら温度が下がりつつ外部から吸熱します。`
+        isochoric: "等容変化ではピストンが動かないため仕事 W = 0。加えた熱 Q は100%内部エネルギー ΔU になる。",
+        isobaric: "等圧変化（n = 0）では圧力一定で膨張し、熱は温度上昇と外部仕事の両方に使われる（Q = ΔH = c_p ΔT）。",
+        isothermal: "等温変化（n = 1）では理想気体の内部エネルギー変化 ΔU = 0 で、吸熱量 Q と膨張仕事 W が等しい。",
+        adiabatic: `可逆断熱変化（n = κ = ${kappa.toFixed(2)}）では Q = 0・ΔS = 0（T-S線図で垂直線）。外部への仕事は内部エネルギーの減少（温度低下）だけで賄う。`,
+        custom: `ポリトロープ指数 n = ${n.toFixed(2)} の一般過程。1 < n < κ では膨張して温度が下がりながら外部から吸熱する。`
       };
       explain.textContent = modeNotes[currentMode] || "";
     }
@@ -845,10 +845,10 @@
 
       if (flowMode === "counter") {
         noteEl.textContent = res.tempCross
-          ? `向流の威力：低温出口 (${res.TcOut.toFixed(1)}°C) が高温出口 (${res.ThOut.toFixed(1)}°C) を上回る「温度交差」が実現しています！これは並流では熱力学的に不可能です。`
-          : `向流では熱交換器の全長にわたって温度差が均等に保たれるため、同じ伝熱面積 UA でも並流より高い熱交換効率を達成します。UA を上げると温度交差が起きます。`;
+          ? `向流の威力：低温出口 (${res.TcOut.toFixed(1)}°C) が高温出口 (${res.ThOut.toFixed(1)}°C) を上回る「温度交差」が起きている。並流では熱力学的に不可能。`
+          : `向流では全長にわたって温度差が均等に保たれ、同じ伝熱面積 UA でも並流より熱交換効率が高い。UA を上げると温度交差が起きる。`;
       } else {
-        noteEl.textContent = `並流では入口端で温度差が極端に大きく出口に向かって急減するため、UA をどれだけ増やしても両流体の出口温度は中間値に頭打ちになり、温度交差は起きません。`;
+        noteEl.textContent = `並流では温度差が入口端で極端に大きく出口へ向かって急減する。UA をいくら増やしても両流体の出口温度は中間値で頭打ちになり、温度交差は起きない。`;
       }
     }
 
@@ -968,7 +968,7 @@
             <p class="chapter-eyebrow" style="margin-bottom:6px;">RESULT · 演習完了</p>
             <h3 style="font-size:1.45rem;margin-bottom:8px;">スコア：${score} / ${list.length} 問正解（${pct}%）</h3>
             <p style="color:var(--text-secondary);margin-bottom:18px;">
-              ${pct >= 85 ? "素晴らしい理解度です！熱力学から伝熱設計まで体系的に身についています。" : pct >= 60 ? "着実に力がついています。間違えた分野のシミュレーターを動かして直感を補強しましょう。" : "各章のインタラクティブ線図と公式カードを見直してから再挑戦してみてください！"}
+              ${pct >= 85 ? "素晴らしい理解度！熱力学から伝熱設計まで身についている。" : pct >= 60 ? "着実に力がついている。間違えた分野のシミュレーターを動かして補強しよう。" : "各章の線図と公式カードを見直して再挑戦しよう！"}
             </p>
             <button type="button" class="btn btn-primary" id="quiz-retry-btn">もう一度挑戦する</button>
           </div>`;
@@ -999,7 +999,7 @@
         </div>
         <div id="quiz-fb-slot"></div>
         <div class="quiz-nav">
-          <span style="font-size:0.8rem;color:var(--text-muted);">選択肢をクリックすると即時に数式解説が表示されます</span>
+          <span style="font-size:0.8rem;color:var(--text-muted);">選択肢をクリックすると数式解説を表示</span>
           <button type="button" class="btn btn-primary btn-sm" id="quiz-next-btn" disabled>${idx + 1 === list.length ? "結果を見る" : "次の問題へ →"}</button>
         </div>`;
 
@@ -1078,7 +1078,7 @@
           </article>`
             )
             .join("")
-        : `<p style="color:var(--text-muted);grid-column:1/-1;">該当する熱工学用語が見つかりませんでした。</p>`;
+        : `<p style="color:var(--text-muted);grid-column:1/-1;">該当する熱工学用語なし</p>`;
     }
 
     if (gInput) {
@@ -1311,7 +1311,7 @@
     const chapterMeta = {
       ch1: { heading: "第1章 解説動画（全3本）", sub: "熱力学の4法則・エンタルピー・絶対温度 K をアニメーションで確認" },
       ch2: { heading: "第2章 解説動画（全2本）", sub: "等容・等圧・等温・断熱・ポリトロープの P-V / T-S 線図を比較" },
-      ch3: { heading: "第3章 解説動画（全4本）", sub: "カルノー・オットー・ディーゼル・ブレイトン・ヒートポンプを徹底図解" },
+      ch3: { heading: "第3章 解説動画（全4本）", sub: "カルノー・オットー・ディーゼル・ブレイトン・ヒートポンプを図解" },
       ch4: { heading: "第4章 解説動画（全3本）", sub: "熱伝導・対流境界層・プランク黒体放射を動くグラフで理解" },
       ch5: { heading: "第5章 解説動画（全2本）", sub: "向流 vs 並流の温度交差と CPU・EV・宇宙機の熱マネジメント" },
       ch6: { heading: "第6章 解説動画（全2本）", sub: "有限差分法 2D サーモグラフィで銅 vs ガラスやヒートシンクを解析" },
@@ -1440,7 +1440,7 @@
           </a>`
             )
             .join("")
-        : `<p style="padding:14px;font-size:0.86rem;color:var(--text-muted);">一致する項目がありません。</p>`;
+        : `<p style="padding:14px;font-size:0.86rem;color:var(--text-muted);">一致する項目なし</p>`;
 
       $$(".search-result-item", results).forEach((a) => {
         a.addEventListener("click", () => {

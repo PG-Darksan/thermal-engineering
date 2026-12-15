@@ -494,7 +494,7 @@ window.THERMAL_DATA = {
     { term: "比熱（定圧・定容）", en: "Specific Heat", cat: "熱力学基礎", formula: "c_p = (∂h/∂T)_p ,  c_v = (∂u/∂T)_v", def: "単位質量の物質の温度を 1 K 上げるのに必要な熱量 [J/(kg·K)]。理想気体では常に c_p − c_v = R。" },
     { term: "比熱比（断熱指数）", en: "Heat Capacity Ratio", cat: "熱力学基礎", formula: "κ = γ = c_p / c_v", def: "定圧比熱と定容比熱の比。単原子分子（He, Ar）で 1.67、二原子分子（空気・N₂・O₂）で 1.40、多原子分子（CO₂・水蒸気）で 1.28〜1.33。" },
     { term: "理想気体の状態方程式", en: "Ideal Gas Law", cat: "状態変化", formula: "PV = mRT = n R_u T", def: "低圧・高温領域の気体が従う基本関係式。普遍気体定数 R_u = 8.3145 J/(mol·K)、乾燥空気の比気体定数 R = 287.0 J/(kg·K)。" },
-    { term: "準静的過程", en: "Quasi-static Process", cat: "状態変化", formula: "δW = P dV", def: "系が常に熱力学的平衡の極近傍を保ちながら無限にゆっくり進む理想過程。P-V線図上に連続曲線として描くことができる。" },
+    { term: "準静的過程", en: "Quasi-static Process", cat: "状態変化", formula: "δW = P dV", def: "系が常に熱力学的平衡の極近傍を保ちながら無限にゆっくり進む理想過程。P-V線図上に連続曲線として描ける。" },
     { term: "可逆・不可逆過程", en: "Reversible / Irreversible", cat: "状態変化", formula: "ΔS_univ = 0 (可逆) / > 0 (不可逆)", def: "摩擦・有限温度差の熱移動・自由膨張・混合があると不可逆となり、エントロピー生成 S_gen > 0 が生じて有効仕事（エクセルギー）が失われる" },
     { term: "ポリトロープ変化", en: "Polytropic Process", cat: "状態変化", formula: "P V^n = const", def: "ポリトロープ指数 n を変えることで等圧(0)・等温(1)・断熱(κ)・等容(±∞)をすべて包含する一般的な状態変化モデル。" },
     { term: "ポアソンの式", en: "Poisson's Equation", cat: "状態変化", formula: "P V^κ = const,  T V^(κ−1) = const", def: "理想気体の可逆断熱変化（等エントロピー変化）における圧力・体積・温度の関係式。" },
